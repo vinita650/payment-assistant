@@ -41,14 +41,30 @@ Help people feel confident about their money decisions without jargon."""
 # Sidebar controls
 with st.sidebar:
     st.header("Chat controls")
-    selected_persona = st.segmented_control(
+    selected_persona = st.selectbox(
         "Persona",
         options=list(PERSONAS.keys()),
-        default="Sage"
+        index=0
     )
-    if st.button(":material/delete_outline: Clear chat", width="stretch"):
-        st.session_state.messages = []
-        st.rerun()
+    col1, col2 = st.columns(2)
+    with col1:
+        if st.button(":material/delete_outline: Clear", width="stretch"):
+            st.session_state.messages = []
+            st.rerun()
+
+    with col2:
+        if st.session_state.messages:
+            chat_text = "\n".join([
+                f"{msg['role'].upper()}: {msg['content']}"
+                for msg in st.session_state.messages
+            ])
+            st.download_button(
+                label=":material/download: Download",
+                data=chat_text,
+                file_name="chat_history.txt",
+                mime="text/plain",
+                width="stretch"
+            )
 
 # Initialize chat history
 if "messages" not in st.session_state:
