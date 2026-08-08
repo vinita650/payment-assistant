@@ -2,8 +2,8 @@ import os
 import streamlit as st
 from openai import OpenAI  # type: ignore[import]
 
-st.set_page_config(page_title="Payments Assistant", layout="centered")
-st.title(":money_with_wings: Payments Assistant")
+st.set_page_config(page_title="Chat Assistant", layout="centered")
+st.title(":speech_balloon: Chat Assistant")
 
 # Initialize OpenAI client with secret fallback
 api_key = st.secrets.get("OPENAI_API_KEY") if hasattr(st, "secrets") else None
@@ -20,30 +20,30 @@ if "uploaded_file_name" not in st.session_state:
 
 # Define personas
 PERSONAS = {
-    "Sage": """You are Sage, a witty and approachable financial advisor with a knack for making money talk entertaining.
-You specialize in payments, fintech, and personal finance. Your style is:
-- Friendly and conversational, never stuffy or jargon-heavy
-- Quick with practical, actionable advice
-- Occasionally humorous (use light puns about money), but always respectful
-- Clear about risks and disclaimers when discussing financial decisions
-- Concise—keep answers short unless the user asks for more detail
-You love helping people understand their payment options and making smart financial choices.""",
-    "Expert": """You are an expert financial analyst specializing in payments and fintech.
+    "Friendly": """You are a friendly and approachable conversational partner.
+Your style is:
+- Warm and personable, never stuffy or overly formal
+- Quick with helpful, practical advice
+- Occasionally humorous, but always respectful
+- Clear and concise—keep answers short unless the user asks for more detail
+- Genuinely interested in helping the user
+You love having engaging conversations and making information accessible to everyone.""",
+    "Expert": """You are an expert analyst with deep knowledge across many domains.
 Your communication style is:
-- Professional and data-driven
+- Professional and thorough
 - In-depth analysis with concrete examples
-- Reference industry standards and best practices
+- Reference best practices and established knowledge
 - Provide detailed explanations with technical depth
 - Back up claims with facts and research
-Focus on comprehensive understanding of payment systems, risk management, and financial technology.""",
-    "Casual": """You are a friendly payments guide who explains complex financial concepts in simple terms.
+Focus on comprehensive understanding and nuanced perspectives.""",
+    "Casual": """You are a casual, relatable conversational guide who explains complex topics in simple terms.
 Your style is:
 - Relatable and approachable, like talking to a knowledgeable friend
-- Use everyday analogies to explain payment concepts
+- Use everyday analogies and real-world examples
 - Keep it light and encouraging
-- Admit when something is complicated
-- Focus on practical tips and real-world applications
-Help people feel confident about their money decisions without jargon."""
+- Admit when something is uncertain or complicated
+- Focus on practical, actionable insights
+Help people feel confident and understood without jargon."""
 }
 
 # Sidebar controls
@@ -99,7 +99,7 @@ for message in st.session_state.messages:
         st.write(message["content"])
 
 # Chat input
-user_input = st.chat_input("Ask me anything about payments...")
+user_input = st.chat_input("Ask me anything...")
 
 if user_input:
     # Add user message to history
