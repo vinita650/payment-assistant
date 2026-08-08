@@ -10,9 +10,13 @@ api_key = st.secrets.get("OPENAI_API_KEY") if hasattr(st, "secrets") else None
 api_key = api_key or os.environ.get("OPENAI_API_KEY")
 client = OpenAI(api_key=api_key)
 
-# Initialize chat history
+# Initialize chat history and uploaded file
 if "messages" not in st.session_state:
     st.session_state.messages = []
+if "uploaded_file_content" not in st.session_state:
+    st.session_state.uploaded_file_content = None
+if "uploaded_file_name" not in st.session_state:
+    st.session_state.uploaded_file_name = None
 
 # Define personas
 PERSONAS = {
@@ -50,6 +54,25 @@ with st.sidebar:
         options=list(PERSONAS.keys()),
         index=0
     )
+
+    st.divider()
+
+    st.subheader("Upload document")
+    uploaded_file = st.file_uploader("Choose a .txt file", type="txt")
+    if uploaded_file is not None:
+        file_content = uploaded_file.read().decode("utf-8")
+        st.session_state.uploaded_file_content = file_content
+        st.session_state.uploaded_file_name = uploaded_file.name
+        st.caption(f"✓ Loaded: {uploaded_file.name}")
+
+    if st.session_state.uploaded_file_content:
+        if st.button(":material/close: Clear document", width="stretch"):
+            st.session_state.uploaded_file_content = None
+            st.session_state.uploaded_file_name = None
+            st.rerun()
+
+    st.divider()
+
     col1, col2 = st.columns(2)
     with col1:
         if st.button(":material/delete_outline: Clear", width="stretch"):
@@ -91,6 +114,9 @@ if user_input:
 
     # Generate response
     system_instruction = PERSONAS[selected_persona]
+    if st.session_state.uploaded_file_content:
+        system_instruction += f"\n\nThe user has uploaded a document ({st.session_state.uploaded_file_name}). Here is its content:\n\n{st.session_state.uploaded_file_content}"
+
     messages_for_api = [
         {"role": "system", "content": system_instruction}
     ]
