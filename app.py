@@ -10,6 +10,10 @@ api_key = st.secrets.get("OPENAI_API_KEY") if hasattr(st, "secrets") else None
 api_key = api_key or os.environ.get("OPENAI_API_KEY")
 client = OpenAI(api_key=api_key)
 
+# Initialize chat history
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
 # Define personas
 PERSONAS = {
     "Sage": """You are Sage, a witty and approachable financial advisor with a knack for making money talk entertaining.
@@ -65,10 +69,6 @@ with st.sidebar:
                 mime="text/plain",
                 width="stretch"
             )
-
-# Initialize chat history
-if "messages" not in st.session_state:
-    st.session_state.messages = []
 
 # Display chat history
 for message in st.session_state.messages:
