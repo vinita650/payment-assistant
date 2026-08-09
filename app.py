@@ -1,4 +1,5 @@
 import os
+from datetime import datetime
 import streamlit as st
 from openai import OpenAI  # type: ignore[import]
 
@@ -85,10 +86,11 @@ with st.sidebar:
                 f"{msg['role'].upper()}: {msg['content']}"
                 for msg in st.session_state.messages
             ])
+            date_str = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
             st.download_button(
                 label=":material/download: Download",
                 data=chat_text,
-                file_name="chat_history.txt",
+                file_name=f"chat_history_{date_str}.txt",
                 mime="text/plain",
                 width="stretch"
             )
